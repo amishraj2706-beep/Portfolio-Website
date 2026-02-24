@@ -71,21 +71,4 @@ portfolio/
 └── .gitignore      (Git ignore file)
 ```
 
-## Tips for Beginners
 
-- Keep your About section concise but interesting
-- Showcase 3-5 of your best projects
-- Add links to live demos and GitHub repositories
-- Use real contact information (email, LinkedIn, GitHub)
-- Test on different screen sizes before deploying
-- Keep the design simple and user-friendly
-
-## Next Steps
-
-- [ ] Customize your information
-- [ ] Add project details with links
-- [ ] Add a profile image
-- [ ] Deploy to Netlify
-- [ ] Share your portfolio!
-
-Good luck! 🚀
