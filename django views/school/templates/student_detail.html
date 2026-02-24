@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.name }} - Student Detail{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">{{ student.name }}</h3>
+            </div>
+            <div class="card-body">
+                <!-- Student Information -->
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Name:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ student.name }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Email:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        <a href="mailto:{{ student.email }}">{{ student.email }}</a>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Course:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        <a href="{% url 'course_detail' student.course.id %}">{{ student.course.title }}</a>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Age:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ student.age }} years old
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Enrollment Date:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ student.enrollment_date|date:"F j, Y" }}
+                    </div>
+                </div>
+
+                <!-- Course Details -->
+                <hr class="my-4">
+                <h4>Course Details</h4>
+                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Course Title:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ student.course.title }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Description:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ student.course.description }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <strong>Teacher:</strong>
+                    </div>
+                    <div class="col-md-8">
+                        {{ student.course.teacher.name }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer bg-light">
+                <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to Students</a>
+                <a href="{% url 'course_detail' student.course.id %}" class="btn btn-info">View Course</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

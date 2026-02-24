@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} - Course Detail{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <!-- Course Header -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h2 class="mb-0">{{ course.title }}</h2>
+            </div>
+            <div class="card-body">
+                <!-- Course Information -->
+                <h4>Course Information</h4>
+                
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Title:</strong>
+                    </div>
+                    <div class="col-md-9">
+                        {{ course.title }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Description:</strong>
+                    </div>
+                    <div class="col-md-9">
+                        {{ course.description }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Teacher:</strong>
+                    </div>
+                    <div class="col-md-9">
+                        {{ course.teacher.name }}
+                        <br>
+                        <small class="text-muted">
+                            Email: <a href="mailto:{{ course.teacher.email }}">{{ course.teacher.email }}</a>
+                        </small>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <strong>Created:</strong>
+                    </div>
+                    <div class="col-md-9">
+                        {{ course.created_at|date:"F j, Y \a\t g:i A" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrolled Students Section -->
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Enrolled Students ({{ course.students.count }})</h4>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Enrollment Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in course.students.all %}
+                            <tr>
+                                <td>{{ student.name }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.age }}</td>
+                                <td>{{ student.enrollment_date|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'student_detail' student.id %}" class="btn btn-sm btn-info">View</a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    No students enrolled in this course yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back Button -->
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2">
+        <a href="{% url 'course_list' %}" class="btn btn-secondary">Back to Courses</a>
+        <a href="{% url 'student_list' %}" class="btn btn-primary">View All Students</a>
+    </div>
+</div>
+{% endblock %}

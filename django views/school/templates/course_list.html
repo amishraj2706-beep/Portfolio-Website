@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Course List - School Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>Courses</h1>
+    </div>
+</div>
+
+<!-- FILTERING AND ORDERING SECTION -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Filter & Sort</h5>
+        <form method="get" class="row g-3">
+            <!-- Filter by Teacher -->
+            <div class="col-md-6">
+                <label for="teacherFilter" class="form-label">Filter by Teacher Name:</label>
+                <input type="text" name="teacher" id="teacherFilter" class="form-control" 
+                       placeholder="Enter teacher name" value="{{ teacher_name }}">
+            </div>
+
+            <!-- Order by -->
+            <div class="col-md-6 d-flex align-items-end">
+                <div class="w-100">
+                    <label for="orderBy" class="form-label">Order by:</label>
+                    <select name="order" id="orderBy" class="form-select">
+                        <option value="title" {% if order_by == 'title' %}selected{% endif %}>Title (A-Z)</option>
+                        <option value="-title" {% if order_by == '-title' %}selected{% endif %}>Title (Z-A)</option>
+                        <option value="created_at" {% if order_by == 'created_at' %}selected{% endif %}>Created (Oldest)</option>
+                        <option value="-created_at" {% if order_by == '-created_at' %}selected{% endif %}>Created (Newest)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Apply Filters Button -->
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-success">Apply Filters</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- COURSES GRID -->
+<div class="row">
+    {% for course in courses %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">{{ course.title }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ course.description|truncatewords:15 }}</p>
+                    
+                    <div class="mb-3">
+                        <strong>Teacher:</strong>
+                        <p class="text-muted">{{ course.teacher.name }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Students Enrolled:</strong>
+                        <span class="badge bg-secondary">{{ course.students.count }}</span>
+                    </div>
+
+                    <small class="text-muted">
+                        Created: {{ course.created_at|date:"M d, Y" }}
+                    </small>
+                </div>
+                <div class="card-footer bg-light">
+                    <a href="{% url 'course_detail' course.id %}" class="btn btn-sm btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">No Courses Found</h4>
+                <p>There are no courses matching your search criteria.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- PAGINATION -->
+{% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-5">
+        <ul class="pagination justify-content-center">
+            <!-- Previous Page -->
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1{% if teacher_name %}&teacher={{ teacher_name }}{% endif %}{% if order_by %}&order={{ order_by }}{% endif %}">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if teacher_name %}&teacher={{ teacher_name }}{% endif %}{% if order_by %}&order={{ order_by }}{% endif %}">Previous</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">First</span></li>
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+            {% endif %}
+
+            <!-- Page Numbers -->
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}{% if teacher_name %}&teacher={{ teacher_name }}{% endif %}{% if order_by %}&order={{ order_by }}{% endif %}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            <!-- Next Page -->
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if teacher_name %}&teacher={{ teacher_name }}{% endif %}{% if order_by %}&order={{ order_by }}{% endif %}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if teacher_name %}&teacher={{ teacher_name }}{% endif %}{% if order_by %}&order={{ order_by }}{% endif %}">Last</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Next</span></li>
+                <li class="page-item disabled"><span class="page-link">Last</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+    <p class="text-center text-muted">
+        Page <strong>{{ page_obj.number }}</strong> of <strong>{{ page_obj.paginator.num_pages }}</strong> 
+        (Total: <strong>{{ page_obj.paginator.count }}</strong> courses)
+    </p>
+{% endif %}
+{% endblock %}

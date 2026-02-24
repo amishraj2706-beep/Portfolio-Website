@@ -1,0 +1,411 @@
+{
+  "info": {
+    "_postman_id": "employee-crud-api",
+    "name": "Employee CRUD API",
+    "description": "Django REST Framework Employee Management API\n\nComplete CRUD operations for Employee management using Django REST Framework.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "Create Employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response has employee ID\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.be.a('number');",
+              "});",
+              "",
+              "pm.test(\"Response contains employee data\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.exist;",
+              "    pm.expect(jsonData.email).to.exist;",
+              "    pm.expect(jsonData.department).to.exist;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packageVersion": "v2"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"name\\\": \\\"John Doe\\\",\\n  \\\"email\\\": \\\"john@example.com\\\",\\n  \\\"phone\\\": \\\"555-0101\\\",\\n  \\\"department\\\": \\\"IT\\\",\\n  \\\"position\\\": \\\"Software Engineer\\\",\\n  \\\"salary\\\": \\\"75000.00\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/employees/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "employees", ""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"name\\\": \\\"John Doe\\\",\\n  \\\"email\\\": \\\"john@example.com\\\",\\n  \\\"phone\\\": \\\"555-0101\\\",\\n  \\\"department\\\": \\\"IT\\\",\\n  \\\"position\\\": \\\"Software Engineer\\\",\\n  \\\"salary\\\": \\\"75000.00\\\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/employees/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "employees", ""]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\\n  \\\"id\\\": 1,\\n  \\\"name\\\": \\\"John Doe\\\",\\n  \\\"email\\\": \\\"john@example.com\\\",\\n  \\\"phone\\\": \\\"555-0101\\\",\\n  \\\"department\\\": \\\"IT\\\",\\n  \\\"position\\\": \\\"Software Engineer\\\",\\n  \\\"salary\\\": \\\"75000.00\\\",\\n  \\\"hire_date\\\": \\\"2026-02-12\\\",\\n  \\\"is_active\\\": true,\\n  \\\"created_at\\\": \\\"2026-02-12T05:36:18.554742Z\\\",\\n  \\\"updated_at\\\": \\\"2026-02-12T05:36:18.554764Z\\\"\\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get All Employees",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains employees array\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.results).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packageVersion": "v2"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/employees/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "employees", ""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/employees/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "employees", ""]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\\n  \\\"count\\\": 3,\\n  \\\"next\\\": null,\\n  \\\"previous\\\": null,\\n  \\\"results\\\": [\\n    {\\n      \\\"id\\\": 1,\\n      \\\"name\\\": \\\"John Doe\\\",\\n      \\\"email\\\": \\\"john@example.com\\\",\\n      \\\"phone\\\": \\\"555-0101\\\",\\n      \\\"department\\\": \\\"IT\\\",\\n      \\\"position\\\": \\\"Software Engineer\\\",\\n      \\\"salary\\\": \\\"75000.00\\\",\\n      \\\"hire_date\\\": \\\"2026-02-12\\\",\\n      \\\"is_active\\\": true,\\n      \\\"created_at\\\": \\\"2026-02-12T05:36:18.554742Z\\\",\\n      \\\"updated_at\\\": \\\"2026-02-12T05:36:18.554764Z\\\"\\n    }\\n  ]\\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Employee by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains employee details\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.exist;",
+              "    pm.expect(jsonData.name).to.exist;",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packageVersion": "v2"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/employees/1/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "employees", "1", ""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/employees/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "employees", "1", ""]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\\n  \\\"id\\\": 1,\\n  \\\"name\\\": \\\"John Doe\\\",\\n  \\\"email\\\": \\\"john@example.com\\\",\\n  \\\"phone\\\": \\\"555-0101\\\",\\n  \\\"department\\\": \\\"IT\\\",\\n  \\\"position\\\": \\\"Software Engineer\\\",\\n  \\\"salary\\\": \\\"75000.00\\\",\\n  \\\"hire_date\\\": \\\"2026-02-12\\\",\\n  \\\"is_active\\\": true,\\n  \\\"created_at\\\": \\\"2026-02-12T05:36:18.554742Z\\\",\\n  \\\"updated_at\\\": \\\"2026-02-12T05:36:18.554764Z\\\"\\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update Employee (PUT)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Employee data updated\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.equal('Jane Smith Updated');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packageVersion": "v2"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"name\\\": \\\"Jane Smith Updated\\\",\\n  \\\"email\\\": \\\"jane.updated@example.com\\\",\\n  \\\"phone\\\": \\\"555-0104\\\",\\n  \\\"department\\\": \\\"SALES\\\",\\n  \\\"position\\\": \\\"Sales Lead\\\",\\n  \\\"salary\\\": \\\"70000.00\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/employees/1/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "employees", "1", ""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"name\\\": \\\"Jane Smith Updated\\\",\\n  \\\"email\\\": \\\"jane.updated@example.com\\\",\\n  \\\"phone\\\": \\\"555-0104\\\",\\n  \\\"department\\\": \\\"SALES\\\",\\n  \\\"position\\\": \\\"Sales Lead\\\",\\n  \\\"salary\\\": \\\"70000.00\\\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/employees/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "employees", "1", ""]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\\n  \\\"id\\\": 1,\\n  \\\"name\\\": \\\"Jane Smith Updated\\\",\\n  \\\"email\\\": \\\"jane.updated@example.com\\\",\\n  \\\"phone\\\": \\\"555-0104\\\",\\n  \\\"department\\\": \\\"SALES\\\",\\n  \\\"position\\\": \\\"Sales Lead\\\",\\n  \\\"salary\\\": \\\"70000.00\\\",\\n  \\\"hire_date\\\": \\\"2026-02-12\\\",\\n  \\\"is_active\\\": true,\\n  \\\"created_at\\\": \\\"2026-02-12T05:36:18.554742Z\\\",\\n  \\\"updated_at\\\": \\\"2026-02-12T05:36:18.583452Z\\\"\\n}"
+        }
+      ]
+    },
+    {
+      "name": "Partial Update Employee (PATCH)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Employee partially updated\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.salary).to.equal('65000.00');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packageVersion": "v2"
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"salary\\\": \\\"65000.00\\\",\\n  \\\"position\\\": \\\"Senior Financial Analyst\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/employees/1/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "employees", "1", ""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"salary\\\": \\\"65000.00\\\",\\n  \\\"position\\\": \\\"Senior Financial Analyst\\\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/employees/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "employees", "1", ""]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\\n  \\\"id\\\": 1,\\n  \\\"name\\\": \\\"Bob Johnson\\\",\\n  \\\"email\\\": \\\"bob@example.com\\\",\\n  \\\"phone\\\": \\\"555-0103\\\",\\n  \\\"department\\\": \\\"FINANCE\\\",\\n  \\\"position\\\": \\\"Senior Financial Analyst\\\",\\n  \\\"salary\\\": \\\"65000.00\\\",\\n  \\\"hire_date\\\": \\\"2026-02-12\\\",\\n  \\\"is_active\\\": true,\\n  \\\"created_at\\\": \\\"2026-02-12T05:36:18.565812Z\\\",\\n  \\\"updated_at\\\": \\\"2026-02-12T05:36:18.590319Z\\\"\\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete Employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packageVersion": "v2"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/employees/1/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "employees", "1", ""]
+        }
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/employees/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "employees", "1", ""]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        }
+      ]
+    }
+  ]
+}
